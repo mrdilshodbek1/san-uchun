@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Sen uchun ❤️</title>
+    <meta
+      name="claude:search"
+      content="Romantik sevgi sahifasi: sana bilan ochiladi, oy nuri ostidagi rasm, konvert ichida xat va aylanuvchi yurak."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --tun: #2a0f2e;
+        --gul: #e8557a;
+        --atir: #ffd3dc;
+        --qogoz: #fff8ee;
+        --siyoh: #4a1c2f;
+        color-scheme: dark;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: linear-gradient(var(--tun), #5c1a45 60%, var(--tun));
+        color: var(--atir);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.3rem;
+        text-align: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      h1,
+      h2 {
+        font-family: "Great Vibes", cursive;
+        font-weight: 400;
+        line-height: 1.15;
+      }
+      h1 {
+        font-size: clamp(3rem, 13vw, 5.5rem);
+      }
+      h2 {
+        font-size: 2.6rem;
+      }
+      section {
+        padding: 48px 20px;
+        max-width: 640px;
+        margin: auto;
+      }
+      #kirish {
+        min-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+      }
+      .sana {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+      input {
+        width: 80px;
+        padding: 12px;
+        border-radius: 12px;
+        border: 2px solid var(--gul);
+        background: var(--qogoz);
+        color: var(--siyoh);
+        font: inherit;
+        text-align: center;
+      }
+      input:last-child {
+        width: 110px;
+      }
+      button {
+        font:
+          700 1.5rem "Caveat",
+          cursive;
+        background: var(--gul);
+        color: #fff;
+        border: 0;
+        border-radius: 40px;
+        padding: 12px 32px;
+        cursor: pointer;
+        align-self: center;
+      }
+      #sahifa,
+      #yurakBox,
+      [hidden] {
+        display: none;
+      }
+      svg.rasm {
+        width: 100%;
+        border-radius: 200px 200px 24px 24px;
+        border: 3px solid var(--atir);
+      }
+      .konvert {
+        position: relative;
+        width: min(320px, 90vw);
+        height: 210px;
+        margin: 30px auto;
+        background: #f4a9bb;
+        border-radius: 10px;
+        cursor: pointer;
+        display: block;
+        padding: 0;
+        overflow: hidden;
+      }
+      .konvert i {
+        position: absolute;
+        inset: 0;
+        background: #e98aa2;
+        clip-path: polygon(0 0, 50% 58%, 100% 0);
+        transition: transform 0.6s;
+        transform-origin: top;
+      }
+      .konvert b {
+        position: absolute;
+        left: 50%;
+        top: 58%;
+        transform: translate(-50%, -50%);
+        font-size: 3rem;
+      }
+      .konvert.ochiq i {
+        transform: scaleY(0);
+      }
+      #xat {
+        display: none;
+        background: repeating-linear-gradient(
+          var(--qogoz) 0 35px,
+          #f0cfd6 35px 36px
+        );
+        color: var(--siyoh);
+        font:
+          500 1.7rem/36px "Caveat",
+          cursive;
+        text-align: left;
+        padding: 36px 26px;
+        border-radius: 6px;
+        transform: rotate(-1deg);
+      }
+      #xat.chiq {
+        display: block;
+        animation: chiq 0.9s ease;
+      }
+      @keyframes chiq {
+        from {
+          opacity: 0;
+          transform: translateY(-90px) scale(0.7);
+        }
+      }
+      .imzo {
+        text-align: right;
+        margin-top: 36px;
+      }
+      #yurak {
+        font-size: 9rem;
+        line-height: 1.2;
+        color: #e3102f;
+        display: inline-block;
+        animation: aylan 3s linear infinite;
+        filter: drop-shadow(0 0 25px #ff3355);
+      }
+      @keyframes aylan {
+        to {
+          transform: rotateY(360deg);
+        }
+      }
+      .tush {
+        position: fixed;
+        top: -40px;
+        pointer-events: none;
+        color: var(--gul);
+        animation: tush linear infinite;
+      }
+      @keyframes tush {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section id="kirish">
+      <h1>Faqat sen uchun</h1>
+      <p>Kirish uchun tug‘ilgan kuningni yoz</p>
+      <div class="sana">
+        <input
+          id="k"
+          inputmode="numeric"
+          maxlength="2"
+          placeholder="Kun"
+          aria-label="Kun"
+        />
+        <input
+          id="o"
+          inputmode="numeric"
+          maxlength="2"
+          placeholder="Oy"
+          aria-label="Oy"
+        />
+        <input
+          id="y"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="Yil"
+          aria-label="Yil"
+        />
+      </div>
+      <button id="kir">Kirish ❤️</button>
+      <p id="xato" role="alert"></p>
+    </section>
+
+    <main id="sahifa">
+      <section>
+        <h1>Mening go‘zalim</h1>
+        <svg
+          class="rasm"
+          viewBox="0 0 400 420"
+          role="img"
+          aria-label="Oy ostida o‘tirgan sevishganlar"
+        >
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#2b1b5a" />
+              <stop offset=".6" stop-color="#c2487a" />
+              <stop offset="1" stop-color="#ffb08a" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="420" fill="url(#g)" />
+          <circle cx="200" cy="160" r="95" fill="#fff1d6" />
+          <g fill="#fff">
+            <circle cx="50" cy="90" r="2" />
+            <circle cx="340" cy="60" r="2.5" />
+            <circle cx="90" cy="200" r="1.5" />
+            <circle cx="355" cy="190" r="2" />
+          </g>
+          <path d="M0 340Q200 250 400 340V420H0Z" fill="#1d0a22" />
+          <g fill="#1d0a22">
+            <circle cx="174" cy="232" r="22" />
+            <path d="M140 310q4-58 36-58t26 58Z" />
+            <circle cx="220" cy="241" r="20" />
+            <path d="M196 310q-4-52 24-52t40 52Z" />
+          </g>
+          <text
+            x="200"
+            y="120"
+            text-anchor="middle"
+            font-size="34"
+            fill="#e3102f"
+          >
+            ❤
+          </text>
+        </svg>
+        <p><em>Osmondagi oy ham chiroyli, lekin sen undan chiroylisan.</em></p>
+      </section>
+      <section>
+        <h2>Senga xat bor</h2>
+        <button class="konvert" id="konvert" aria-label="Konvertni ochish">
+          <i></i><b>💌</b>
+        </button>
+        <p id="ishora">Konvert ustiga bos</p>
+        <div id="xat">
+          <p>
+            Salom<br />Azizi nichiksan oqishloring yaxshimi galyotion yangi
+            yilish bilan tabrikliman shu yilda sersifaqtlaringi olishda
+            muafaqiyat tiliman va sani yaxshi korishimi oytomon sani yaxshi
+            goraman❤️
+          </p>
+          <p class="imzo">hurmat bilan Dilshodbek</p>
+          <p style="text-align: center; margin-top: 20px">
+            <button id="tugma">Bu yerni bos ❤️</button>
+          </p>
+        </div>
+      </section>
+      <section id="yurakBox">
+        <span id="yurak">♥</span>
+        <h2>Seni yaxshi ko‘raman</h2>
+      </section>
+    </main>
+
+    <script>
+      // Sevgan qizingizning tug‘ilgan sanasini shu yerga yozing
+      const SANA = { kun: 20, oy: 7, yil: 2010 };
+      const $ = (id) => document.getElementById(id);
+      $("kir").onclick = () => {
+        if (
+          +$("k").value === SANA.kun &&
+          +$("o").value === SANA.oy &&
+          +$("y").value === SANA.yil
+        ) {
+          $("kirish").style.display = "none";
+          $("sahifa").style.display = "block";
+          scrollTo(0, 0);
+          if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
+            for (let i = 0; i < 18; i++) {
+              const s = document.createElement("span");
+              s.className = "tush";
+              s.textContent = "❤";
+              s.style.cssText = `left:${Math.random() * 97}vw;animation-duration:${7 + Math.random() * 8}s;animation-delay:${Math.random() * 8}s;opacity:.6`;
+              document.body.append(s);
+            }
+        } else $("xato").textContent = "Sana mos kelmadi, yana urinib ko‘r.";
+      };
+      $("konvert").onclick = () => {
+        $("konvert").classList.add("ochiq");
+        setTimeout(() => {
+          $("konvert").style.display = $("ishora").style.display = "none";
+          $("xat").classList.add("chiq");
+        }, 700);
+      };
+      $("tugma").onclick = () => {
+        $("yurakBox").style.display = "block";
+        $("yurakBox").scrollIntoView({ behavior: "smooth" });
+      };
+    </script>
+  </body>
+</html>
